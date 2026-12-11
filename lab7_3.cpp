@@ -1,6 +1,40 @@
 #include <iostream>
-
+#include <iostream>
+#include <cmath>
 using namespace std;
+
+// degrees -> radians
+double deg2rad(double deg){
+    return deg * M_PI / 180;
+}
+
+// radians -> degrees
+double rad2deg(double rad){
+    return rad * 180 / M_PI;
+}
+
+// X component of the resultant = l1*cos(a1) + l2*cos(a2)
+double findXComponent(double l1, double l2, double a1, double a2){
+    return l1 * cos(a1) + l2 * cos(a2);
+}
+
+// Y component of the resultant = l1*sin(a1) + l2*sin(a2)
+double findYComponent(double l1, double l2, double a1, double a2){
+    return l1 * sin(a1) + l2 * sin(a2);
+}
+
+// length = sqrt(x^2 + y^2)
+double pythagoras(double x, double y){
+    return sqrt(x * x + y * y);
+}
+
+// print the result (returns nothing)
+void showResult(double length, double direction){
+    cout << "%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\n";
+    cout << "Length of the resultant vector = " << length << "\n";
+    cout << "Direction of the resultant vector (deg) = " << direction << "\n";
+    cout << "%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\n";
+}
 
 int main(){
     double l1,l2,a1,a2,xcomp,ycomp,result_vec_length,result_vec_direction;
